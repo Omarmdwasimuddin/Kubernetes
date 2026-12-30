@@ -396,3 +396,51 @@ kubectl get pods -n shop
 
 ```
 ---
+
+> code e change anbo-->
+#### `src/product/main.ts`
+```ts
+import { Controller, Module } from '@nestjs/common';
+import { NestFactory } from '@nestjs/core';
+import { MessagePattern, MicroserviceOptions, Transport } from '@nestjs/microservices';
+import { hostname } from 'os';
+
+@Controller()
+class ProductController {
+  @MessagePattern({ cmd: 'get_products' })
+  getProducts() {
+    return {
+      servedBy: hostname(),
+      products: [{ id: 1, name: 'iPhone', price: 120000 }, { id: 2, name: 'Samsung Galaxy', price: 100000 }],
+    };
+  }
+}
+
+@Module({ controllers: [ProductController] })
+class ProductModule {}
+
+async function bootstrap() {
+  const app = await NestFactory.createMicroservice<MicroserviceOptions>(ProductModule, {
+    transport: Transport.TCP,
+    options: { host: '0.0.0.0', port: Number(process.env.PORT ?? 3001) },
+  });
+  app.enableShutdownHooks();
+  await app.listen();
+}
+bootstrap();
+```
+---
+
+#### Update & rollback
+```bash
+docker build --build-arg APP=product -t product-service:1.1 .
+kind load docker-image product-service:1.1 --name demo
+kubectl set image deployment/product-service -n shop product-service=product-service:1.1
+kubectl rollout status deployment/product-service -n shop
+```
+> browser refresh daw.
+<img width="566" height="329" alt="image" src="https://github.com/user-attachments/assets/30c1be16-1740-4748-a9ef-954d21c3759d" />
+
+---
+
+#### 
