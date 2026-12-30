@@ -347,8 +347,35 @@ spec:
 ```
 ---
 
-#### ``
-```ts
+#### Deploy & Test
+```bash
+kubectl apply -f k8s/namespace.yaml
+kubectl apply -f k8s/
+kubectl get pods,svc -n shop
+kubectl port-forward -n shop svc/api-gateway 8080:80
+```
+---
+
+#### 
+```bash
+
+```
+---
+
+#### 
+```bash
+
+```
+---
+
+#### 
+```bash
+
+```
+---
+
+#### 
+```bash
 
 ```
 ---
