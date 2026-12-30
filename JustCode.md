@@ -401,12 +401,6 @@ kubectl get pods -n shop
 
 ---
 
-#### 
-```bash
-
-```
----
-
 > code e change anbo-->
 #### `src/product/main.ts`
 ```ts
@@ -454,4 +448,18 @@ kubectl rollout status deployment/product-service -n shop
 
 ---
 
-#### 
+#### Horizontal Pod Autoscaler (HPA)
+```bash
+kubectl apply -f https://github.com/kubernetes-sigs/metrics-server/releases/latest/download/components.yaml
+
+kubectl patch deployment metrics-server -n kube-system --type=json \
+  -p='[{"op":"add","path":"/spec/template/spec/containers/0/args/-","value":"--kubelet-insecure-tls"}]'
+```
+> 1 min por daw
+```bash
+kubectl top pods -n shop
+```
+>CPU ar memory dekhale thik ache.
+<img width="784" height="155" alt="image" src="https://github.com/user-attachments/assets/d1a9ece2-692b-4287-92c0-228df93c066b" />
+
+---
