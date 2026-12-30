@@ -364,6 +364,12 @@ kubectl get pods -n shop -w
 ```bash
 kubectl port-forward -n shop svc/api-gateway 8080:80
 ```
+> arekta terminal e
+```bash
+ssh -L 3005:localhost:3005 -L 8081:localhost:8080 ismail2@10.207.101.252
+```
+<img width="577" height="291" alt="image" src="https://github.com/user-attachments/assets/1a2a82df-fd41-4505-8a89-1328fc41d764" />
+
 ---
 
 #### 
