@@ -432,6 +432,7 @@ bootstrap();
 ---
 
 #### Update & rollback
+> new terminal e daw.
 ```bash
 docker build --build-arg APP=product -t product-service:1.1 .
 kind load docker-image product-service:1.1 --name demo
