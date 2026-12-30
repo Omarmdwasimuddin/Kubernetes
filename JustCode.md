@@ -207,3 +207,9 @@ kind create cluster --name demo
 kubectl get nodes
 ```
 ---
+
+####
+```bash
+kind load docker-image api-gateway:1.0 product-service:1.0 --name demo
+```
+---
