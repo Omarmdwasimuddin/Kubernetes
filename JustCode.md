@@ -358,7 +358,11 @@ kubectl port-forward -n shop svc/api-gateway 8080:80
 
 #### 
 ```bash
-
+kubectl get pods -n shop -w
+```
+> 4 ta Pod-i 1/1 Running hole Ctrl+C din. Tarpor:
+```bash
+kubectl port-forward -n shop svc/api-gateway 8080:80
 ```
 ---
 
