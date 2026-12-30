@@ -141,3 +141,42 @@ ssh -L 3005:localhost:3005 ismail2@10.207.101.252
 
 ---
 
+#### `Dockerfile`
+```ts
+# ---- Stage 1: build ----
+FROM node:24-alpine AS builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm ci
+COPY tsconfig.json ./
+COPY src ./src
+RUN npm run build
+
+# ---- Stage 2: runtime ----
+FROM node:24-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY package*.json ./
+RUN npm ci --omit=dev
+COPY --from=builder /app/dist ./dist
+ARG APP
+ENV APP=$APP
+USER node
+CMD ["sh", "-c", "exec node dist/$APP/main.js"]
+```
+---
+
+#### `.dockerignore`
+```ts
+node_modules
+dist
+.git
+*.log
+```
+---
+
+#### `.dockerignore`
+```ts
+
+```
+---
