@@ -372,10 +372,12 @@ ssh -L 3005:localhost:3005 -L 8081:localhost:8080 ismail2@10.207.101.252
 
 ---
 
-#### 
+#### Self-healing
 ```bash
-
+kubectl delete pod -n shop product-service-5dc8c5fc86-qmsjv
+kubectl get pods -n shop
 ```
+> Puran Pod er jaygay notun ekta nije theke toiri hobe. Browser refresh korle servedBy e onno naam ashbe.
 ---
 
 #### 
