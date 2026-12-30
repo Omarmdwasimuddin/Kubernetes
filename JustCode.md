@@ -118,3 +118,12 @@ async function bootstrap() {
 bootstrap();
 ```
 ---
+
+#### test
+```bash
+npm run build
+npm run start:product
+npm run start:gateway
+curl http://localhost:3000/products
+```
+---
