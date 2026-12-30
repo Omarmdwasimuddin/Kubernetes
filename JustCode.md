@@ -63,7 +63,7 @@ class ProductModule {}
 async function bootstrap() {
   const app = await NestFactory.createMicroservice<MicroserviceOptions>(ProductModule, {
     transport: Transport.TCP,
-    options: { host: '0.0.0.0', port: Number(process.env.PORT ?? 3001) },
+    options: { host: '0.0.0.0', port: Number(process.env.PORT ?? 3002) },
   });
   app.enableShutdownHooks();
   await app.listen();
@@ -101,7 +101,7 @@ class GatewayController {
         transport: Transport.TCP,
         options: {
           host: process.env.PRODUCT_HOST ?? 'localhost',
-          port: Number(process.env.PRODUCT_PORT ?? 3001),
+          port: Number(process.env.PRODUCT_PORT ?? 3005),
         },
       },
     ]),
