@@ -20,8 +20,21 @@ npm i -D typescript @types/node
 ```
 ---
 
-#### ``
+#### `tsconfig.json`
 ```ts
-
+{
+  "compilerOptions": {
+    "module": "commonjs",
+    "target": "ES2022",
+    "outDir": "dist",
+    "rootDir": "src",
+    "experimentalDecorators": true,
+    "emitDecoratorMetadata": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "types": ["node"]
+  },
+  "include": ["src"]
+}
 ```
 ---
