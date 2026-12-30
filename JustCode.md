@@ -213,3 +213,36 @@ kubectl get nodes
 kind load docker-image api-gateway:1.0 product-service:1.0 --name demo
 ```
 ---
+
+#### `k8s/namespace.yaml`
+```ts
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: shop
+```
+---
+
+#### ``
+```ts
+
+```
+---
+
+#### ``
+```ts
+
+```
+---
+
+#### ``
+```ts
+
+```
+---
+
+#### ``
+```ts
+
+```
+---
