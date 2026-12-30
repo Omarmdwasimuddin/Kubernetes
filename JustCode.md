@@ -175,8 +175,20 @@ dist
 ```
 ---
 
-#### `.dockerignore`
-```ts
+#### docker istall
+```bash
+sudo apt update
+sudo apt install -y docker.io docker-buildx
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+newgrp docker
+```
+---
 
+#### 
+```bash
+docker build --build-arg APP=gateway -t api-gateway:1.0 .
+docker build --build-arg APP=product -t product-service:1.0 .
+docker images
 ```
 ---
