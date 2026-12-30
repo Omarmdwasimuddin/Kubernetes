@@ -463,3 +463,31 @@ kubectl top pods -n shop
 <img width="784" height="155" alt="image" src="https://github.com/user-attachments/assets/d1a9ece2-692b-4287-92c0-228df93c066b" />
 
 ---
+
+
+#### HPA toiri korun
+```bash
+kubectl autoscale deployment api-gateway -n shop --cpu=70% --min=2 --max=5
+kubectl get hpa -n shop -w
+```
+-w wala terminal ta khola rakhun.
+---
+
+#### Load din (notun terminal e)
+```bash
+kubectl run load -n shop --image=busybox:1.36 --restart=Never -- \
+  /bin/sh -c "while true; do wget -qO- http://api-gateway/products >/dev/null; done"
+```
+---
+
+#### Load bondho korun
+```bash
+kubectl delete pod load -n shop
+```
+---
+
+#### kaj sheshe ram muche sob faka korte
+```bash
+kind delete cluster --name demo
+```
+---
