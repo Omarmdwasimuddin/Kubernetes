@@ -122,6 +122,16 @@ bootstrap();
 #### test
 ```bash
 npm run build
+npm run start:product
+npm run start:gateway
+curl http://localhost:3000/products
+```
+> jehetu amr port 3000,3001 onno project e ache tai ami nicher port diye kaj korbo
+--- 
+
+#### test
+```bash
+npm run build
 
 # Terminal 1: product service
 PORT=3002 npm run start:product
