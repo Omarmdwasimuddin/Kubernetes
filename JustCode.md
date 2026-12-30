@@ -378,6 +378,8 @@ kubectl delete pod -n shop product-service-5dc8c5fc86-qmsjv
 kubectl get pods -n shop
 ```
 > Puran Pod er jaygay notun ekta nije theke toiri hobe. Browser refresh korle servedBy e onno naam ashbe.
+<img width="761" height="160" alt="image" src="https://github.com/user-attachments/assets/058b66ee-b599-470a-bcd2-1f8046951a7f" />
+
 ---
 
 #### Scaling & load balancing
@@ -385,6 +387,8 @@ kubectl get pods -n shop
 kubectl scale deployment product-service -n shop --replicas=4
 kubectl get pods -n shop
 ```
+<img width="783" height="211" alt="image" src="https://github.com/user-attachments/assets/d65fe804-ec29-4b76-965c-aafc50795554" />
+
 ---
 
 #### 
