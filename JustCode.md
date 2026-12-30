@@ -380,9 +380,10 @@ kubectl get pods -n shop
 > Puran Pod er jaygay notun ekta nije theke toiri hobe. Browser refresh korle servedBy e onno naam ashbe.
 ---
 
-#### 
+#### Scaling & load balancing
 ```bash
-
+kubectl scale deployment product-service -n shop --replicas=4
+kubectl get pods -n shop
 ```
 ---
 
