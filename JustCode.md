@@ -122,8 +122,22 @@ bootstrap();
 #### test
 ```bash
 npm run build
-npm run start:product
-npm run start:gateway
-curl http://localhost:3000/products
+
+# Terminal 1: product service
+PORT=3002 npm run start:product
+
+# Terminal 2: gateway
+PORT=3005 PRODUCT_PORT=3002 npm run start:gateway
+
+# Terminal 3: test
+curl http://localhost:3005/products
 ```
+> Powershell-
+```bash
+ssh -L 3005:localhost:3005 ismail2@10.207.101.252
+```
+
+<img width="419" height="259" alt="image" src="https://github.com/user-attachments/assets/d9c6cf47-3a57-437c-afce-0dba2080e996" />
+
 ---
+
